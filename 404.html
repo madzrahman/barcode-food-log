@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
     <title>Barcode Food Log</title>
     <meta name="description" content="A private food diary with barcode scanning." />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -35,6 +35,19 @@
         height: 100%;
         flex: 1;
       }
+      /* iPhones don't let web apps lock rotation, so on a phone turned sideways the app is
+         turned back the other way and stays upright. Tablets and computers are left alone. */
+      @media (orientation: landscape) and (max-height: 500px) {
+        #root {
+          position: fixed;
+          top: 100vh;
+          left: 0;
+          width: 100vh !important;
+          height: 100vw !important;
+          transform: rotate(-90deg);
+          transform-origin: top left;
+        }
+      }
     </style>
   <link rel="icon" href="/barcode-food-log/favicon.ico"/><script>
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
@@ -44,6 +57,6 @@ if (navigator.storage && navigator.storage.persist) navigator.storage.persist();
   <body>
     <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
-  <script src="/barcode-food-log/_expo/static/js/web/__expo-metro-runtime-97703ae02682710149335928b974f18d.js" defer></script><script src="/barcode-food-log/_expo/static/js/web/__common-41cf3ed916c043e582e1b8dc82461a8c.js" defer></script><script src="/barcode-food-log/_expo/static/js/web/entry-56523024b66c19ed3d7bf7482182f4cb.js" defer></script>
+  <script src="/barcode-food-log/_expo/static/js/web/__expo-metro-runtime-97703ae02682710149335928b974f18d.js" defer></script><script src="/barcode-food-log/_expo/static/js/web/__common-c5438f3e733d8af96bed8e3a04bfc028.js" defer></script><script src="/barcode-food-log/_expo/static/js/web/entry-6bf8ebea9b00dff0e4fad7b87e3504fb.js" defer></script>
 </body>
 </html>
